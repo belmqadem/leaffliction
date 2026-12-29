@@ -52,24 +52,6 @@ The standard library covers the rest (`argparse`, `pickle`, `json`,
 └── README.md
 ```
 
-Git-ignored (see `.gitignore`):
-
-| Path | Content |
-| --- | --- |
-| `images/`, `leaves/` | Dataset directories |
-| `dst_directory/` | Output of batch `Transformation` |
-| `augmented_directory/` | Balanced dataset written by `balance_dataset.py` |
-| `learnings/` | Trained model plus a copy of the dataset |
-| `*.zip` (`learnings.zip`, `directory.zip`) | Archives that embed the dataset |
-| `.venv/`, `venv/`, `env/`, `__pycache__/`, `.DS_Store`, `test.py` | Local environment and scratch files |
-
-The subject forbids turning in the dataset, so every directory that holds
-dataset images, including the zip that embeds them, must stay out of git.
-`balance_dataset.py` writes to `augmented_directory/` next to the dataset
-directory it was given. It is ignored by its own `.gitignore` entry as well as
-when the dataset lives under `images/` or `leaves/`. `signature.txt` is the
-only non-code file that should be committed.
-
 ## 4. Usage
 
 Examples assume the dataset is at `images/Apple/`, with one subdirectory per
@@ -268,19 +250,7 @@ If step 2 was run on an original image, remove the generated files before
 step 3, otherwise they are treated as augmentations and excluded
 (`clean_augmented.py images/Apple` removes them).
 
-## 6. Team split and ownership
-
-Ownership as confirmed by the team (two contributors). `git log` shows the balancing scripts committed under kaoutharrr.
-
-| Part | Files | Author |
-| --- | --- | --- |
-| 1. Distribution | `Distribution.py` | belmqadem |
-| 2. Augmentation | `Augmentation.py` (6 transforms and registry) | belmqadem |
-| 3. Transformation | `Transformation.py` | kaoutharrr |
-| 2/4. Balancing and cleaning | `balance_dataset.py`, `clean_augmented.py` | belmqadem |
-| 4. Classification | `train.py`, `predict.py` | kaoutharrr |
-
-## 8. Design decisions
+## 6. Design decisions
 
 Only decisions the code implements are listed.
 
